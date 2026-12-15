@@ -1,8 +1,18 @@
 import { prisma } from "@/lib/prisma";
 import Header from "@/components/navbar/header";
+import { MovieRow } from "@/components/movie-row";
 import MovieBanner from "@/components/banner/movie-banner";
 
 export default async function Home() {
+  const trendingMovies = await prisma.movie.findMany({
+    where: {
+      category: "trending",
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+    take: 10,
+  });
   const featuredMovie = await prisma.movie.findFirst({
     where: {
       category: "trailer",
@@ -23,6 +33,10 @@ export default async function Home() {
             videoUrl={featuredMovie.videoUrl}
           />
         )}
+
+        <section className="  px-4 sm:px-6 space-y-8">
+          <MovieRow title="Trendings" movies={trendingMovies} />
+        </section>
       </main>
     </div>
   );
