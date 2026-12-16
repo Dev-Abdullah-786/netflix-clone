@@ -4,6 +4,16 @@ import { MovieRow } from "@/components/movie-row";
 import MovieBanner from "@/components/banner/movie-banner";
 
 export default async function Home() {
+  const popularMovies = await prisma.movie.findMany({
+    where: {
+      category: "popular",
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+    take: 10,
+  });
+
   const trendingMovies = await prisma.movie.findMany({
     where: {
       category: "trending",
@@ -36,6 +46,7 @@ export default async function Home() {
 
         <section className="  px-4 sm:px-6 space-y-8">
           <MovieRow title="Trendings" movies={trendingMovies} />
+          <MovieRow title="Populars" movies={popularMovies} />
         </section>
       </main>
     </div>
