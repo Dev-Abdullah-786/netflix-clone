@@ -14,6 +14,16 @@ export default async function Home() {
     take: 10,
   });
 
+  const upcomingMovies = await prisma.movie.findMany({
+    where: {
+      category: "upcoming",
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+    take: 10,
+  });
+
   const trendingMovies = await prisma.movie.findMany({
     where: {
       category: "trending",
@@ -47,6 +57,7 @@ export default async function Home() {
         <section className="  px-4 sm:px-6 space-y-8">
           <MovieRow title="Trendings" movies={trendingMovies} />
           <MovieRow title="Populars" movies={popularMovies} />
+          <MovieRow title="Upcomings" movies={upcomingMovies} />
         </section>
       </main>
     </div>
